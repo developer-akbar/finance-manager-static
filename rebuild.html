@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Import Data</title>
+    <link rel="icon" type="image/png" sizes="16x16" href="resources/finance-manager-icon.png">
+    <link rel="shortcut icon" href="resources/finance-manager-icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="resources/finance-manager-icon.png">
+    <link rel="stylesheet" href="styles/backup-data.css">
+    <link rel="stylesheet" href="styles/common.css">
+</head>
+
+<body>
+    <div class="rebuild-container">
+        <h1>Manage Data</h1>
+        
+        <div class="container import-container">
+            <p class="csv-info" style="display: none;">Last data updated <span class="csv-updated-at" title=""></span>
+            </p>
+            <h2>Import Data</h2>
+            <p>(Excel or CSV)</p>
+            <input type="file" id="fileInput" accept=".xlsx, .xls, .csv">
+            <button id="convertButton">Import &nbsp; &#8601;</button>
+        </div>
+
+        <div class="description">
+            <h3><strong>Import Data</strong></h3>
+            <p>The <strong>Import</strong> feature allows you to upload your transactions in bulk from an Excel or CSV
+                file.
+                This is particularly useful when you want to add new transactions or move your existing data from one
+                device to another. When you upload the file, you will be prompted with two options:
+            </p>
+            <ul>
+                <li><strong>Merge:</strong> This will add the new transactions to your existing data without deleting
+                    any of your old records.
+                </li>
+                <li><strong>Override:</strong> This will replace all your existing transactions with the new ones in the
+                    file, useful when you want to start fresh.
+                </li>
+            </ul>
+            <p>Simply choose the option that best fits your needs, and the transactions will be imported into the system
+                seamlessly.
+            </p>
+        </div>
+
+        <div class="container export-container">
+            <h2>Export saved data</h2>
+            <button id="exportButton">Export &nbsp; &#8599;</button>
+        </div>
+
+        <div class="description">
+            <h3><strong>Export Data</strong></h4>
+                <p>The <strong>Export</strong> feature allows you to download your transactions as a CSV file. This file
+                    can
+                    be saved on your device or transferred to another device. If you use multiple devices, you can
+                    <strong>use this
+                        feature to sync your transactions across all your devices by importing the exported
+                        file</strong>
+                </p>
+                <ul>
+                    <li>1. Export your data as a CSV file from one device.</li>
+                    <li>2. Import that CSV file on another device using the <strong>Import Data</strong> feature.</li>
+                </ul>
+                <p>This ensures that your data remains consistent and accessible across all platforms. Your transactions
+                    will be stored in a structured format with all details, including date, category, subcategory,
+                    amount,
+                    etc.
+                </p>
+        </div>
+    </div>
+
+    <!-- Loader Icon -->
+    <div id="loader" class="loader" style="display: none;"></div>
+
+    <!-- Modal for user consent -->
+    <div id="consent-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Caution: Data Replace Alert</h2>
+            <p>You already have some transactional records available in your application. Do you want to Merge or
+                Override with new data?</p>
+            <button id="mergeButton" class="modal-btn">Merge</button>
+            <button id="overrideButton" class="modal-btn">Override</button>
+        </div>
+    </div>
+
+    <!-- Modal for Duplicate Record Handling -->
+    <div id="duplicate-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Duplicate Records Found</h2>
+            <p><span class="duplicate-count">0</span> duplicate transactions were found. What would you like to do?</p>
+            <div class="duplicate-options">
+                <button id="skipButton" class="modal-btn">Skip Duplicates</button>
+                <button id="override-duplicates" class="modal-btn">Override Duplicates</button>
+                <button id="manualButton" class="modal-btn" disabled>Manual Review</button>
+            </div>
+            <!-- Area to display duplicate records for manual review (if needed) -->
+            <div id="duplicate-list" style="display: none;">
+                <h3>Review Duplicates:</h3>
+                <table id="duplicate-table">
+                    <tbody>
+                        <!-- Duplicate records will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll to top -->
+    <button class="scroll-to-top" onclick="scrollToTop()" style="display: none;">&uarr;</button>
+    
+    <script src="scripts/common.js"></script>
+    <script src="scripts/backup-data.js"></script>
+</body>
+
+</html>
